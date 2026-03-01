@@ -1841,12 +1841,12 @@ private void cb_question (void *ctx, Alpm.Question.Data data) {
 			data.corrupted_remove = 1;
 			break;
 		case Alpm.Question.Type.IMPORT_KEY:
-			if (data.import_key_key.revoked == 1) {
-				// Do not get revoked key
-				data.import_key_import = 0;
-			} else {
-				// Auto get not revoked key
+			if (data.import_key_fingerprint != null && data.import_key_fingerprint != "") {
 				data.import_key_import = 1;
+			} else if (data.import_key_uid != null && data.import_key_uid != "") {
+				data.import_key_import = 1;
+			} else {
+				data.import_key_import = 0;
 			}
 			break;
 		default:
